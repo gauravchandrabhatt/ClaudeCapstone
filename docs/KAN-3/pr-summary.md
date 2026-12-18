@@ -1,96 +1,100 @@
 # PR Summary — KAN-3: Agentic SDLC Automation for Regression Test Documentation.
 
-Draft only. No pull request, push, merge or Jira write was made, requested or authorized. The user approved the 07->08 transition as draft only.
+Stage 08, pr-creator (task T-08 in `docs/KAN-3/impl-plan.md`). This is a draft description only. No pull request was created, and none exists. Nothing was pushed, committed, merged or written to Jira.
+
+PR status: draft summary only
 
 ## Story ID
 
-KAN-3
+KAN-3 (Jira internal id 10002, as recorded in `requirements.md`). Jira was not re-queried in this stage.
 
 ## Source link
 
-Jira KAN-3: https://epam-team-aaei4bdj.atlassian.net/jira/browse/KAN-3 (retrieved earlier in this run; Jira was not called in stage 08).
+https://epam-team-aaei4bdj.atlassian.net/jira/browse/KAN-3 (retrieved by stage 01 this run; the requirements artifact records it as read-only). Target application context: ApplicationTest, https://github.com/gauravchandrabhatt/ApplicationTest, read through a local clone (origin `https://github.com/gauravchandrabhatt/ApplicationTest.git`, branch `main`, HEAD `5f49a539b15d67d822f54db6b58c2151c6badad3`). Sync of the clone with GitHub was not verified (OQ-5).
 
 ## Context
 
-KAN-3 asks for an Agentic SDLC workflow that retrieves a Jira story through Atlassian MCP, generates eight fixed Markdown artifacts under `docs/<story-id>/`, gates phases with approvals, and can create a PR through GitHub MCP.
+KAN-3 asks for an Agentic SDLC workflow that retrieves a Jira story through Atlassian MCP and generates SDLC artifacts, with eight named agents each writing one named markdown file (AC 2 to 9) on the shared application. The source does not define "synchronized and traceable" (OQ-8) and does not say what "perform the actions" means (OQ-3).
 
-The repository already contains such a pipeline. The approved scope is baseline only (architecture Option A): the existing pipeline is adopted unchanged. No implementation file changed. Option B hardening was not approved. The title's "Regression Test Documentation" is treated as context only (assumption A4), so no regression-test content exists.
+This run was read-only and docs-only on the application, by approved decision (OQ-3 stays open). The pipeline produced the artifacts in `docs/KAN-3/` in the pipeline repository "Claude Capstone". No application code was changed.
+
+Repository facts for this description (collected by the orchestrator at about 2026-12-18 21:25 +05:30; I did not run git in this stage and cannot independently confirm them):
+
+- Pipeline repository "Claude Capstone": branch `TaskBranch`, HEAD `1473056`, which holds the prior run's KAN-3 files. The working tree differs from HEAD. Modified: `docs/KAN-3/{requirements,architecture,design-review,impl-plan,implementation-summary,code-review,verification-report}.md` and `docs/pipeline-state.json`. `docs/KAN-3/pr-summary.md` shows as deleted from the prior run and is re-created by this stage. All of these changes are uncommitted and unpushed. No commit exists for them.
+- Application clone (ApplicationTest): branch `main`, HEAD `5f49a539b15d67d822f54db6b58c2151c6badad3`. No change. The orchestrator's `git status` was clean after stages 05 and 07, and the stage 06 and 07 agents also reported no diff. Only the ignored `__pycache__/` exists, with unchanged files.
+
+Consequence: there is nothing to open a PR against for ApplicationTest, and the documentation changes are not pushed. A real PR would need all of the following, none of which I can verify:
+
+- explicit, separate user approval for the external write;
+- a pushed head branch (the user pushes; push is denied for agents);
+- a confirmed base and head repository;
+- a working GitHub MCP (it failed to connect in this session).
+
+I did not guess any of these and did not use `mcp__github__create_pull_request`.
 
 ## Covered requirements or criteria
 
-Evidence levels follow `docs/KAN-3/verification-report.md`. Final verification status: **partially verified, no check failed.** No criterion is claimed stronger than its level.
+Outcomes use the verification report's wording exactly (stage 07, final status: partially verified, no failures observed).
 
-| AC / FR | Level | Result |
-|---|---|---|
-| AC1 / FR-1 | Attested, plus configuration | Retrieval recorded in `requirements.md` and state. Not independently re-observed (DR-06). |
-| AC2-AC7 / FR-2..FR-7 | Existence only | Files present, non-empty, heading form and story ID match. No content-quality verdict (DR-03, OQ7). |
-| AC8 / FR-8 | Pending | `verification-report.md` exists now. Existence and heading can only be confirmed by the gate afterwards. |
-| AC9 / FR-9 | Pending | This file. Can only be confirmed by the gate. |
-| AC10 / FR-10 | Partial | Folder is `docs/KAN-3/`. At stage 07 six of eight contract files were present. The gate does not enforce the directory (DR-09). |
-| AC11 / FR-11 | Partial | 22/22 existing gate tests pass. Hook and state records are configured. Approvals are self-attested and runtime fail-open behavior was not observed (DR-01, DR-02). |
-| AC12 / FR-12 | Configuration only | `mcp__github__create_pull_request` is in the stage 08 tools line with an `ask` rule. `externalActions.githubPr` is `not-attempted`. Creation was not tested and is not claimed. |
-| "Synchronized and traceable" | Consistency check only | Heading form, story ID and FR/AC/DR/OQ identifiers are consistent. Not objectively testable while OQ3 is unanswered. |
+| Item | Outcome per `verification-report.md` |
+|---|---|
+| AC 2 / FR-5 (`requirements.md`) | Pass on the observable check as defined: file exists, 13385 bytes, first line matches the required heading. Existence and heading only (OQ-6). |
+| AC 3 / FR-6 (`architecture.md`) | Pass on the observable check as defined: exists, 17673 bytes, heading contains KAN-3. Existence only. |
+| AC 4 / FR-7 (`design-review.md`) | Pass on the observable check as defined: exists, 21548 bytes, heading contains KAN-3. |
+| AC 5 / FR-8 (`impl-plan.md`) | Pass on the observable check as defined: exists, 24301 bytes, heading contains KAN-3. |
+| AC 6 / FR-9 (`implementation-summary.md`) | Pass on the observable check as defined: exists, 8571 bytes, heading contains KAN-3. The artifact records that no application change was made. |
+| AC 7 / FR-10 (`code-review.md`) | Pass on the observable check as defined: exists, 20117 bytes, heading contains KAN-3. |
+| AC 8 / FR-11 (`verification-report.md`) | Not verifiable at stage 07, by approved decision DR-04. |
+| AC 9 / FR-12 (`pr-summary.md`) | Not verifiable at stage 07, by approved decision DR-04. This file is the stage 08 output. Its existence is checked by the orchestrator's post-gate, and I make no claim about that result. |
+| AC-U1 / FR-3 | Unverified. The meaning of "actions" is open (OQ-3, R-1). |
+| AC-U2 / FR-4 | Unverified (OQ-3). |
+| FR-1 (Jira retrieval through Atlassian MCP) | Unverified by stage 07. Only the record in `requirements.md` exists; it was not re-checked. |
+| FR-2 (automatic artifact generation) | Partially observed, not a pass (six of eight files at check time; "automatically" is not testable). |
+| NFR-1 (synchronized and traceable) | Unverified. This summary does not claim it passed. The term is undefined (OQ-8). CR-01 and CR-02 are open. |
+
+Unit tests of the application (supplementary, mapped to no KAN-3 criterion, see DR-10): 13 tests ran, result OK, exit code 0. This is evidence about ApplicationTest only and is not an outcome for any AC, FR or NFR above.
 
 ## Changed-file, test, and review evidence
 
-Changed files (the workspace is not a git repository, so there is no diff. This list rests on file listings, mtimes and content reads from `code-review.md` and `verification-report.md`):
-- Implementation, source, test, hook, agent, skill and `settings.json` files: none changed.
-- Pipeline artifacts under `docs/KAN-3/`: `requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`, `implementation-summary.md`, `code-review.md`, `verification-report.md` and this `pr-summary.md`. `docs/pipeline-state.json` is maintained by the orchestrator.
-- `.mcp.json`: approved change that replaces a literal GitHub credential with an environment-variable reference. No value is reproduced here.
-- `.claude/settings.local.json`: one story-specific `allow` entry for the stage 01 post-gate command. The user confirmed it as their own ("Yes, both mine"). This is a user statement, not independently observable (CR-02).
+Changed files: see the repository facts in "Context". They are working-tree changes in the pipeline repository, uncommitted and unpushed. The application clone has no change. I did not independently verify them in this stage.
 
-Tests:
-- Existing `hooks/tests/test_sdlc_stage_gate.py`: 22 run, 22 passed, 0 failed, 0 errors, 0 skipped. Python 3.14.7 via `py -3`, exit code 0.
-- Run at stage 05, re-run at stage 06 and re-run at stage 07. All three runs used the same machine, so they are not independent of the environment.
-- No test was added or edited. Not covered (DR-12): hook crash path, approval reset on revalidation, directory and exact story-ID check, full heading format. AC1, AC12 and "synchronized/traceable" have no test.
+Test evidence (`verification-report.md`, check B): `py -3 -B -m unittest` with `PYTHONDONTWRITEBYTECODE=1`, run once in the application clone with Python 3.14.7. Result: `Ran 13 tests`, `OK`, exit code 0. Failures and errors are inferred as 0 from `OK` and the exit code. The clone was identical before and after the run (same HEAD, clean status, same ignored `__pycache__/` files, sizes and times). The result inherits the unverified clone-to-GitHub sync (OQ-5). Fixture values are not reproduced.
 
-Review:
-- Design review (stage 03): ready with conditions. DR-01..DR-12 open.
-- Code review (stage 06): no High findings. CR-01..CR-06 open. Nothing was dismissed.
-- Verification (stage 07): partially verified, no check failed. It grants no approval.
+Review evidence (`code-review.md`, stage 06, per DR-03): no Critical, High or Medium findings. Two Low findings are open (CR-01, CR-02). The review found no application diff. The earlier artifacts were reviewed for consistency, and the only application checks were the diff and status, file times, and a comparison of the implementation summary's behavior claims with the code. Application quality and the application's tests were not the review object.
+
+Open findings, all still open and none dismissed:
+
+- CR-01 (Low, Inferred): recorded decision and approval times do not fit the artifact modification times for three stages. The orchestrator reports that it had recorded approximate `decisionDate` values and has since replaced them with file-time bounds. The finding stays open.
+- CR-02 (Low, Confirmed): decision records are not aligned across artifacts (for example, which DR items were answered by the user, the full text of DR-04, and stale T-06 and T-07 wording in `impl-plan.md`). The verification report carries this forward unreconciled.
+
+External actions: `jiraWrite`, `githubPr`, `push` and `merge` are all not-attempted.
 
 ## Risks
 
-All items below are open and undismissed unless the user decides otherwise.
-
-Design review findings DR-01..DR-12 (4 High, 5 Medium, 3 Low):
-- High: DR-01 approvals rest on a state file any agent with `Write` or `Edit` can modify (residual risk). DR-02 the only enforced hook may fail open on non-2 exit codes (residual risk). DR-03 no pass criterion beyond file existence. DR-04 GitHub token rotation or revocation is not confirmed.
-- Medium: DR-05 AC12 cannot be verified here. DR-06 AC1 evidence is self-attested and the retrieval path is unclear. DR-07 deny lists name specific tools only (`executeWrite` and `executeDestructive` Atlassian tools are not denied). DR-08 an approval survives revalidation and there is no denial rework path. DR-09 AC10 and heading conformance are only partly enforced.
-- Low: DR-10 documentation drift. DR-11 `.token-optimization.md` is missing. DR-12 test gaps.
-
-Code review findings CR-01..CR-06:
-- CR-01 (Medium): `design-review.md` DR-06 still says stage 01 was told not to call Jira. `requirements.md` and `impl-plan.md` hold the corrected attribution. Open by user decision ("Keep open, cite correction").
-- CR-02 (Low): `settings.local.json` change was not recorded as a decision.
-- CR-03 (Low): audit order of the `.mcp.json` edit versus its approval is not shown by the files.
-- CR-04 (Low): line citations into the state file in `implementation-summary.md` are stale.
-- CR-05 (Low): the `BaseException` handler at line 225 is not a fail-closed mitigation.
-- CR-06 (Low): the secret-prefix scan returns self-matches in artifact text. The scan covers common prefixes only. No token value was found.
-
-Open questions OQ1-OQ10: all unresolved (title vs ACs; stray heading and AC completeness; meaning of "synchronized/traceable"; AC12 capability vs creation, target repo and base; gate topology, approver, recording, denial and rework; AC6 artifact set; content bar per artifact; Jira fields and unreadable-issue handling; users beyond the QA Engineer; non-functional expectations).
-
-Assumptions A1-A4: unconfirmed by the user. A1 folder is `docs/KAN-3/`. A2 phases are the eight stages (seven gated transitions). A3 the stray "Acceptance criteria:" heading is not a criterion. A4 the title is context only.
-
-Residual risks: DR-01 and DR-02, as above. AC11 reads "gate exists and blocks on recorded state", not tamper-proof.
-
-Blockers for any future external action (PR, push, merge or Jira write). None is requested or attempted:
-- DR-04: the user has not confirmed GitHub token rotation or revocation. The OneDrive folder may retain earlier file versions.
-- Explicit user approval is required for any PR, push, merge or Jira write. `externalActions` shows `jiraWrite`, `githubPr`, `push` and `merge` all `not-attempted`.
-- The workspace is not a git repository (R4), so repository, base branch and head branch cannot be confirmed, and no pushed head branch can exist (OQ4).
+- No PR exists and no pushed branch exists. A reviewer cannot open a PR from these changes until the user pushes a branch and separately approves PR creation. The repository, base and head are unconfirmed. The GitHub MCP failed to connect this session.
+- The changes are uncommitted. They live only in the working tree of the pipeline repository, which is under OneDrive. Nothing here shows a durable copy.
+- Verification is partial. AC 8 and AC 9 were not verifiable at stage 07, and AC-U1, AC-U2, FR-1, FR-2 (in full), FR-3, FR-4 and NFR-1 are unverified. AC 2 to 7 passed only existence and heading checks, not content (OQ-6).
+- "Synchronized and traceable" is not shown to hold (OQ-8, CR-01, CR-02).
+- The 13 passing tests could be misread as verifying KAN-3. They describe ApplicationTest only (DR-10).
+- The application clone may differ from GitHub `main` (OQ-5, R-5), so every statement about the application inherits that limit.
+- Read-only on the application rests on instructions and orchestrator checks, not tooling. `git status` cannot see ignored files (DR-01), and no clone check is scheduled after stage 06 (DR-02). Stage 07's before/after listing of `__pycache__/` is the only evidence on ignored files.
+- Jira may have changed mid-run (R-6, DR-12). It was not re-read for this summary.
+- The repository context here comes from orchestrator-collected facts. DR-11 is not adopted, so no approved decision defines the changed-file basis for this summary.
+- Open questions: OQ-1 (missing criterion 1), OQ-2 (meaning of "Regression Test Documentation"), OQ-3 (meaning of "perform the actions"), OQ-4 (seven user-story items against eight artifacts; meaning of "PR documentation"), OQ-5 (local clone as source and its sync), OQ-6 (existence against content criteria), OQ-7 (Jira write-back), OQ-8 (measuring "synchronized and traceable").
+- Open design-review findings: DR-01 to DR-12, all open. Approved handling applies only to DR-03 and DR-04. DR-01, DR-02, DR-05 to DR-12 are not adopted this run (baseline only), and none is dismissed. The user approved "not adopted this run" for DR-07, DR-08, DR-09 and DR-12 at 06->07 (recorded in state by the orchestrator), while the findings stay open and undismissed. CR-02 still notes that the earlier artifacts (`implementation-summary.md`, `impl-plan.md`) predate that record and name different ID sets.
+- Also carried forward: D-1 to D-4, R-1 to R-6, AR-1 to AR-6, A-1 to A-4. P-1 to P-3 are approved for this run only.
 
 ## Reviewer checklist
 
-- [ ] Confirm the scope is baseline only and that no implementation file changed (`implementation-summary.md` "Changed paths", `code-review.md` mtime evidence).
-- [ ] Confirm the only configuration changes are `.mcp.json` (approved token to env-var edit) and `.claude/settings.local.json` (CR-02, CR-03). Decide whether to keep the `settings.local.json` entry.
-- [ ] Re-run `py -3 hooks/tests/test_sdlc_stage_gate.py` from the repo root. Expect `Ran 22 tests` and `OK` (`verification-report.md` C3).
-- [ ] Check that the AC2-AC7 verdicts are labeled existence-only, and that AC1, AC10, AC11 and AC12 are not read as full passes (`verification-report.md` "Per-requirement and criterion outcomes").
-- [ ] Confirm that AC8 and AC9 are accepted only after the gate checks the existence and heading of `verification-report.md` and `pr-summary.md`.
-- [ ] Decide each open item: DR-01..DR-12, CR-01..CR-06, OQ1-OQ10 and A1-A4 (`design-review.md` "Carried-forward blockers", `code-review.md` "Remediation and disposition"). Do not treat silence as dismissal.
-- [ ] Decide whether to amend `design-review.md` for the stale DR-06 sentence (CR-01) and whether to refresh `architecture.md` for DR-10 drift.
-- [ ] Decide whether any Option B hardening is wanted (DR-02, DR-07, DR-08, DR-09, G4 wording, DR-11). None is approved.
-- [ ] Confirm GitHub token revocation or rotation (DR-04) before any stage 08 external action.
-- [ ] Before any real PR: initialize or identify the git repository, then confirm repository, base branch, head branch and that the head branch is pushed. Give explicit approval for the PR, and separately for any push. This summary does not authorize any of these.
-- [ ] Confirm that no secret value appears in any artifact (`verification-report.md` C7).
+- [ ] Confirm that a pull request is actually wanted. If so, give explicit, separate approval, and confirm the repository, base branch and head branch.
+- [ ] Confirm the head branch is pushed by the user (agents cannot push) and that the GitHub MCP is working.
+- [ ] Confirm the changed-file list against `git status` in the pipeline repository, since this stage did not run git.
+- [ ] Confirm the application clone has no change and decide whether sync with GitHub `main` matters (OQ-5).
+- [ ] Decide the open questions OQ-1 to OQ-8, starting with OQ-3, OQ-4 and OQ-8.
+- [ ] Decide the open findings DR-01 to DR-12, CR-01 and CR-02. Do not treat any as dismissed.
+- [ ] Check that the verification claims above match `verification-report.md`. AC 2 to 7 passed existence and heading checks only. AC 8 and AC 9 are not verifiable at stage 07. "Synchronized and traceable" is not claimed.
+- [ ] Check the orchestrator's post-gate results for stages 07 and 08, which this summary does not report.
+- [ ] Confirm that no secrets or fixture passwords appear in the artifacts.
+- [ ] Decide whether Jira write-back is wanted (OQ-7). None was done.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-PR status: draft summary only

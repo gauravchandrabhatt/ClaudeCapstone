@@ -1,9 +1,9 @@
 {
   "storyId": "KAN-3",
   "stateFile": "docs/pipeline-state.json",
-  "runStartedAt": "2026-12-16T11:32:26+05:30",
+  "runStartedAt": "2026-12-18T14:52:49+05:30",
   "sourceUrl": "https://epam-team-aaei4bdj.atlassian.net/jira/browse/KAN-3",
-  "sourceEvidence": "Orchestrator read Jira issue KAN-3 this run via mcp__atlassian__getJiraIssue (view=evidence): summary, description with 12 acceptance criteria, status To Do, type Task, priority Medium, 0 comments.",
+  "sourceEvidence": "Orchestrator read Jira issue KAN-3 this run via mcp__atlassian__getJiraIssue (view=evidence, updated 2026-12-18T14:35+0530): summary, description (user story plus 8 acceptance criteria numbered 2-9, no item 1; target application https://github.com/gauravchandrabhatt/ApplicationTest), status To Do, type Task, priority Medium, 0 comments.",
   "artifactContract": {
     "directory": "docs/KAN-3/",
     "artifacts": [
@@ -21,94 +21,118 @@
   "status": "complete",
   "decisionRecords": [
     {
-      "decision": "Start a fresh KAN-3 run, overwriting the prior run's requirements.md and state",
+      "decision": "Pipeline run complete for KAN-3 as draft only; no PR, push, merge, commit or Jira write performed or authorized",
       "status": "approved",
-      "decisionDate": "2026-12-16T11:32:26+05:30",
-      "evidence": "User answered 'Fresh run (Recommended)' to the run-mode question."
+      "decisionDate": "2026-12-18T21:41:00+05:30 (time of recording)",
+      "evidence": "All eight stages validated and gated; externalActions all not-attempted. User approval of 07->08 was draft-only. Open at close: OQ-1..OQ-8, DR-01..DR-12, CR-01, CR-02 (none dismissed). A remote PR would need separate explicit approval, a user-pushed branch and a working GitHub MCP."
+    },
+    {
+      "decision": "Approve transition 07->08 (draft pr-summary only; no PR, push, merge, commit or Jira write)",
+      "status": "approved",
+      "decisionDate": "2026-12-18T21:2x+05:30 (time of recording; approval given immediately after the 21:21:14 gate run)",
+      "evidence": "User answered 'Approve (draft only)' to the 07->08 approval question."
+    },
+    {
+      "decision": "Start a fresh KAN-3 run, overwriting the prior run's artifacts and state",
+      "status": "approved",
+      "decisionDate": "2026-12-18T14:52:49+05:30",
+      "evidence": "User answered 'Fresh run (Recommended)' to the run-mode question. Prior artifacts were removed from the working tree; they remain in git commit 1473056."
+    },
+    {
+      "decision": "Target application obtained by the user cloning it locally; local clone at C:\\Users\\gauravchandra_bhatt\\OneDrive - EPAM\\Application Code (origin https://github.com/gauravchandrabhatt/ApplicationTest.git, branch main)",
+      "status": "approved",
+      "decisionDate": "2026-12-18T14:52:49+05:30",
+      "evidence": "User answered 'I clone it locally'. Orchestrator found the clone next to the workspace and verified its origin remote URL; the user has not yet confirmed that this is the intended folder."
     },
     {
       "decision": "Approve transition 01->02",
       "status": "approved",
-      "decisionDate": "2026-12-16T11:37:09+05:30",
-      "evidence": "User answered Approve to the 01->02 approval question."
+      "decisionDate": "after 2026-12-18T14:57:18+05:30 (approximate: exact time not captured; lower bound is the final write of requirements.md)",
+      "evidence": "User answered Approve to the 01->02 approval question. Stage 01 requirements.md validated (deterministic and semantic)."
+    },
+    {
+      "decision": "OQ-3 interim scope: read-only, docs only. Agents analyze the ApplicationTest clone and write only docs/KAN-3/*.md; stage 05 changes no application code",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T14:57:18+05:30 (approximate: exact time not captured; asked together with 01->02 approval)",
+      "evidence": "User answered 'Read-only, docs only (Recommended)'. OQ-3 remains recorded as an open question in requirements.md; this is a scope decision for this run, not a story clarification."
     },
     {
       "decision": "Approve transition 02->03",
       "status": "approved",
-      "decisionDate": "2026-12-16T12:38:30+05:30",
+      "decisionDate": "after 2026-12-18T16:52:47+05:30 (approximate: exact time not captured; lower bound is the final write of architecture.md after rework)",
       "evidence": "User answered Approve to the 02->03 approval question."
     },
     {
-      "decision": "Replace literal GitHub token in .mcp.json Authorization header with env-var reference  (gap G1)",
+      "decision": "P-1: read-only enforced by handoff text plus orchestrator git status check of the clone after stages 05 and 07; no settings change",
       "status": "approved",
-      "decisionDate": "2026-12-16T12:38:30+05:30",
-      "evidence": "User answered Fix .mcp.json now. Change performed and verified: no token pattern remains. Token rotation remains a user action."
+      "decisionDate": "after 2026-12-18T16:52:47+05:30 (approximate: exact time not captured; asked together with 02->03 approval)",
+      "evidence": "User answered 'Handoff text + my git check (Recommended)'."
+    },
+    {
+      "decision": "P-2: stage 07 may run the application's unit tests in the clone with bytecode writing disabled (PYTHONDONTWRITEBYTECODE=1 / -B)",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T16:52:47+05:30 (approximate: exact time not captured; asked together with 02->03 approval)",
+      "evidence": "User answered 'Yes, no bytecode (Recommended)'."
+    },
+    {
+      "decision": "P-3 / OQ-5 (run-level): local clone is an acceptable source; sync with GitHub origin remains unverified",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T16:52:47+05:30 (approximate: exact time not captured; asked together with 02->03 approval)",
+      "evidence": "User answered 'Yes, acceptable'. OQ-5 stays recorded as open in requirements.md."
     },
     {
       "decision": "Approve transition 03->04",
       "status": "approved",
-      "decisionDate": "2026-12-16T12:57:14+05:30",
-      "evidence": "User answered Approve to the 03->04 approval question."
+      "decisionDate": "after 2026-12-18T17:26:12+05:30 (approximate: exact time not captured; lower bound is the final write of design-review.md)",
+      "evidence": "User wrote: 'it was done in mistake, i approve, please proceed' after interrupting the approval prompt."
     },
     {
-      "decision": "Plan scope: baseline only (Option A), no hardening (D7)",
+      "decision": "Plan scope for DR-01..DR-12 recommendations: NOT decided at 03->04. Stage 04 planned the baseline and listed recommendations as separate proposals needing approval",
       "status": "approved",
-      "decisionDate": "2026-12-16T12:57:14+05:30",
-      "evidence": "User answered Baseline only (Recommended). Findings DR-01..DR-12 remain open; hardening not approved."
+      "decisionDate": "after 2026-12-18T17:26:12+05:30 (approximate: exact time not captured; same prompt as 03->04 approval)",
+      "evidence": "The plan-scope question in the 03->04 prompt was not answered; superseded by the 04->05 decisions below."
     },
     {
       "decision": "Approve transition 04->05",
       "status": "approved",
-      "decisionDate": "2026-12-16T13:03:25+05:30",
+      "decisionDate": "after 2026-12-18T17:41:42+05:30 (approximate: exact time not captured; lower bound is the final write of impl-plan.md)",
       "evidence": "User answered Approve to the 04->05 approval question."
     },
     {
       "decision": "Approve transition 05->06",
       "status": "approved",
-      "decisionDate": "2026-12-16T14:17:34+05:30",
-      "evidence": "User answered Approve to the 05->06 approval question."
+      "decisionDate": "between 2026-12-18T18:43:01+05:30 (implementation-summary.md final write) and 18:47:58+05:30 (state file edit recording it); approximate",
+      "evidence": "User answered Approve to the 05->06 approval question after the orchestrator reported the clone check result (HEAD 5f49a53 unchanged, clean)."
+    },
+    {
+      "decision": "DR-03: stage 06 reviews the earlier artifacts for consistency and evidence plus a read-only check that the clone has no diff; a clean result is stated with its limits",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T17:41:42+05:30 (approximate: exact time not captured; asked together with 04->05 approval)",
+      "evidence": "User answered 'Artifacts + no-diff check (Recommended)'. Finding DR-03 stays open until the user dismisses it."
+    },
+    {
+      "decision": "DR-04: stage 07 marks AC 8 and AC 9 'not verifiable at this stage'; orchestrator records the stage 07 and 08 post-gate results in state; stage 07 may run read-only existence/size checks for AC 2-7 and the approved unit-test run",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T17:41:42+05:30 (approximate: exact time not captured; asked together with 04->05 approval)",
+      "evidence": "User answered 'Mark not-verifiable at 07 (Recommended)'. Finding DR-04 stays open until the user dismisses it."
+    },
+    {
+      "decision": "Other design-review recommendations (DR-01, 02, 05, 06, 10, 11): baseline only; not adopted; no settings.json change",
+      "status": "approved",
+      "decisionDate": "after 2026-12-18T17:41:42+05:30 (approximate: exact time not captured; asked together with 04->05 approval)",
+      "evidence": "User answered 'Baseline only (Recommended)'. Findings DR-01..DR-12 remain open, none dismissed."
     },
     {
       "decision": "Approve transition 06->07",
       "status": "approved",
-      "decisionDate": "2026-12-16T14:48:52+05:30",
+      "decisionDate": "2026-12-18T19:30:36+05:30 (time of recording; approval given immediately before)",
       "evidence": "User answered Approve to the 06->07 approval question."
     },
     {
-      "decision": "CR-01: keep design-review.md unchanged; finding stays open; stage 07 cites requirements.md and impl-plan.md Jira attribution as authoritative",
+      "decision": "DR-07, DR-08, DR-09, DR-12 (CR-02a): not adopted for this run (baseline only; no settings change, no Jira re-read before stage 08)",
       "status": "approved",
-      "decisionDate": "2026-12-16T14:48:52+05:30",
-      "evidence": "User answered Keep open, cite correction (Recommended)."
-    },
-    {
-      "decision": "CR-02/CR-03: user states settings.local.json allow entry was their own permission-prompt choice and that they approved the .mcp.json fix before it was made",
-      "status": "approved",
-      "decisionDate": "2026-12-16T14:48:52+05:30",
-      "evidence": "User answered Yes, both mine. This is the user statement only (not independently observable); findings CR-02 and CR-03 remain open until the user dismisses them."
-    },
-    {
-      "decision": "Approve transition 07->08 (draft pr-summary only; no PR, push, merge or Jira write)",
-      "status": "approved",
-      "decisionDate": "2026-12-16T15:02:03+05:30",
-      "evidence": "User answered Approve (draft only) to the 07->08 approval question."
-    },
-    {
-      "decision": "Pipeline run complete for KAN-3 as draft only; no PR, push, merge or Jira write performed or authorized",
-      "status": "approved",
-      "decisionDate": "2026-12-16T15:10:08+05:30",
-      "evidence": "All eight stages validated and gated; externalActions all not-attempted. User approval of 07->08 was draft-only. Remote PR would need separate explicit approval, DR-04 token rotation confirmed, and a git repository."
-    },
-    {
-      "decision": "DR-04: user states the exposed GitHub token has been rotated/revoked",
-      "status": "approved",
-      "decisionDate": "2026-12-18T11:03:14+05:30",
-      "evidence": "User answered Yes, rotated. User statement only; not independently verifiable. DR-04 finding remains open until the user dismisses it."
-    },
-    {
-      "decision": "Follow-up: publish KAN-3 work to a non-main branch; commit whole workspace (excluding .claude/settings.local.json and secrets); I prepare locally, user runs git push",
-      "status": "approved",
-      "decisionDate": "2026-12-18T11:03:14+05:30",
-      "evidence": "User chose Whole workspace and I run git locally, you push. Repository URL and branch name to be supplied by the user. No git repo, commit, push or PR exists yet; externalActions unchanged."
+      "decisionDate": "2026-12-18T19:30:36+05:30 (time of recording; answered immediately before)",
+      "evidence": "User answered 'Not adopted this run (Recommended)'. Findings stay open and undismissed. CR-01 and CR-02 also stay open: decisionDate values written earlier in this run by the orchestrator were approximate and were replaced with file-time bounds at 2026-12-18T19:2x; code-review.md was not edited."
     }
   ],
   "stages": [
@@ -149,11 +173,17 @@
         "status": "passed",
         "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/architecture.md",
-          "heading and story identity KAN-3 present",
-          "all 9 required sections present (markers checked by post-step gate)",
-          "semantic artifact validation passed: traces FR-1..FR-12/AC1..AC12, carries OQ1-OQ10 forward unresolved",
-          "spot-check: .mcp.json literal GitHub token (G1) confirmed"
+          "output exists and is non-empty: docs/KAN-3/architecture.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Requirements traceability",
+          "required marker found: Components",
+          "required marker found: Data flow",
+          "required marker found: Risks",
+          "required marker found: Open questions",
+          "required marker found: Decisions",
+          "required marker found: Scope",
+          "semantic artifact validation passed after one rework: orchestrator found the artifact claimed 15 tests in test_checker.py, counted 13 by `def test_` grep, and found .gitignore covers __pycache__/ and *.pyc with a clean clone git status; architect corrected both; orchestrator re-grepped the corrected text"
         ]
       },
       "gate": {
@@ -174,13 +204,20 @@
       "status": "completed",
       "validation": {
         "status": "passed",
-        "reason": "Deterministic and semantic stage-gate checks passed after one rework.",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/design-review.md",
-          "heading and story identity KAN-3 present",
-          "first post-gate attempt failed: required marker Recommendations not found; design-reviewer re-engaged to add a Recommendations section",
-          "second post-gate attempt passed with all 7 required markers",
-          "semantic validation passed: 12 findings (4 High, 5 Medium, 3 Low) all open, none dismissed; readiness ready-with-conditions; orchestrator re-read the edited section and confirmed findings unchanged"
+          "output exists and is non-empty: docs/KAN-3/design-review.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Review scope",
+          "required marker found: Findings by severity",
+          "required marker found: Evidence and affected requirement",
+          "required marker found: Recommendations",
+          "required marker found: Security, accessibility, and reliability considerations",
+          "required marker found: Traceability gaps",
+          "required marker found: Review decision",
+          "required marker found: Carried-forward blockers and approval state",
+          "semantic artifact validation passed: 12 findings (6 Medium, 6 Low) all open, none dismissed; orchestrator confirmed agent tool lists cited by DR-02/DR-08 against .claude/agents/*.md; earlier 13-test and .gitignore facts re-confirmed by reviewer"
         ]
       },
       "gate": {
@@ -191,7 +228,7 @@
           "required": true,
           "status": "approved",
           "decision": "approved",
-          "rationale": "User chose Approve for 03->04 via AskUserQuestion."
+          "rationale": "User approved 03->04 in free text ('it was done in mistake, i approve, please proceed') after rejecting the AskUserQuestion prompt. The plan-scope question in that prompt was not answered."
         }
       }
     },
@@ -201,13 +238,19 @@
       "status": "completed",
       "validation": {
         "status": "passed",
-        "reason": "Deterministic and semantic stage-gate checks passed after one rework.",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/impl-plan.md",
-          "heading and story identity KAN-3 present",
-          "first post-gate attempt failed: semantic validation (plan wrongly said stage 01 did not call Jira; contradicts requirements.md); implementation-planner corrected the section",
-          "second post-gate attempt passed with all 7 required markers",
-          "semantic validation passed: baseline-only scope honored, 8 read-only tasks mapped to AC1-AC12, DR-01..DR-12 and OQ1-OQ10 carried forward open; orchestrator re-read corrected section"
+          "output exists and is non-empty: docs/KAN-3/impl-plan.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Ordered criterion-mapped tasks",
+          "required marker found: Expected files",
+          "required marker found: Dependencies",
+          "required marker found: Checks and tests",
+          "required marker found: Validation approach",
+          "required marker found: Operational and rollback notes",
+          "required marker found: Required work separated from optional follow-ups",
+          "semantic artifact validation passed: baseline-only required work, DR-01..DR-12 listed as optional/undecided and none dismissed, OQ-1..OQ-8 carried open; facts (13 tests, .gitignore) match earlier orchestrator checks; one stale line (03->04 'pending then') noted as accurate at time of writing"
         ]
       },
       "gate": {
@@ -230,12 +273,17 @@
         "status": "passed",
         "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/implementation-summary.md",
-          "heading and story identity KAN-3 present",
-          "all 7 required markers found by post-step gate",
-          "semantic validation passed: baseline-only, no implementation files changed",
-          "orchestrator independently re-ran hooks/tests/test_sdlc_stage_gate.py: Ran 22 tests, OK",
-          "orchestrator file-mtime scan found no unexpected modified files; spot-checked cited line references in sdlc-stage-gate.py and pipeline-state.json"
+          "output exists and is non-empty: docs/KAN-3/implementation-summary.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Delivered behavior",
+          "required marker found: Changed paths",
+          "required marker found: Requirement and criterion mapping",
+          "required marker found: Exact checks and outcomes",
+          "required marker found: Decisions and deviations",
+          "required marker found: Limitations",
+          "required marker found: Unresolved blockers",
+          "semantic artifact validation passed: no application change claimed; checks 'none' (no check run by the stage); 13-test count matches orchestrator grep; orchestrator post-stage clone check: HEAD 5f49a539 unchanged vs baseline, git status clean, git status --ignored shows only __pycache__/, file mtimes unchanged (read-only compliance for stage 05 observed; note DR-01 limit on ignored files)"
         ]
       },
       "gate": {
@@ -258,11 +306,18 @@
         "status": "passed",
         "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/code-review.md",
-          "heading and story identity KAN-3 present",
-          "all 8 required markers found by post-step gate",
-          "semantic validation passed: review basis stated (no git repo; mtimes), baseline scope confirmed, 6 new findings CR-01..CR-06 open and undismissed, DR-01..DR-12 carried forward",
-          "orchestrator verified CR-01 (design-review.md line 66 still has the stale Jira attribution)"
+          "output exists and is non-empty: docs/KAN-3/code-review.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Story ID and applicable requirement or criterion references",
+          "required marker found: Reviewed files and diff evidence",
+          "required marker found: Findings by severity",
+          "required marker found: Remediation and disposition",
+          "required marker found: Coverage",
+          "required marker found: Security and privacy concerns",
+          "required marker found: Residual risks",
+          "required marker found: Review limits",
+          "semantic artifact validation passed: clone check (HEAD 5f49a539 unchanged, clean, only __pycache__/ ignored) agrees with orchestrator's own post-stage-05 check; two new Low findings CR-01 (timestamps) and CR-02 (decision-record mismatches) open and undismissed; orchestrator confirmed CR-01 cause was its own approximate decisionDate values, since corrected in state; code-review.md left unedited"
         ]
       },
       "gate": {
@@ -285,12 +340,19 @@
         "status": "passed",
         "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/verification-report.md",
-          "heading and story identity KAN-3 present",
-          "all 8 required markers found by post-step gate",
-          "semantic validation passed: evidence levels stated truthfully, no pass claimed beyond evidence, AC8/AC9 pending, DR/CR/OQ carried forward open",
-          "report adds no token-prefix match (orchestrator grep)",
-          "final verification status in report: partially verified, no check failed"
+          "output exists and is non-empty: docs/KAN-3/verification-report.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Story ID",
+          "required marker found: Per-requirement and criterion outcomes",
+          "required marker found: Exact checks or commands and results",
+          "required marker found: Skipped checks and reasons",
+          "required marker found: Reproducibility notes",
+          "required marker found: Unverified criteria",
+          "required marker found: Final verification status",
+          "required marker found: Blockers",
+          "semantic artifact validation passed: evidence levels stated truthfully; AC 2-7 pass limited to the requirement-defined existence/heading check; AC 8 and AC 9 marked not verifiable at this stage per DR-04 (stage 07 post-gate result = passed, recorded here; stage 08 post-gate result to be recorded after stage 08); unit tests (13 ran, OK, exit 0) labelled supplementary and mapped to no AC per DR-10; orchestrator independent clone check after stage 07: HEAD 5f49a539 unchanged, git status clean, --ignored shows only __pycache__/, .pyc and source file sizes and times unchanged vs baseline",
+          "final verification status in report: partially verified, no failures observed"
         ]
       },
       "gate": {
@@ -313,16 +375,24 @@
         "status": "passed",
         "reason": "Deterministic and semantic stage-gate checks passed.",
         "evidence": [
-          "output exists: docs/KAN-3/pr-summary.md",
-          "heading and story identity KAN-3 present",
-          "all 8 required markers found by post-step gate including literal PR status: draft summary only",
-          "semantic validation passed: claims match verification-report.md levels; no PR/push/merge/Jira action claimed; open DR/CR/OQ/A items and DR-04 blocker carried forward",
-          "orchestrator grep: 0 token-prefix matches in pr-summary.md"
+          "output exists and is non-empty: docs/KAN-3/pr-summary.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: PR status",
+          "required marker found: Story ID",
+          "required marker found: Source link",
+          "required marker found: Context",
+          "required marker found: Covered requirements or criteria",
+          "required marker found: Changed-file, test, and review evidence",
+          "required marker found: Risks",
+          "required marker found: Reviewer checklist",
+          "semantic artifact validation passed after one rework: orchestrator found Risks text saying DR-07/08/09/12 had no recorded user decision although the user answered 'Not adopted this run' at 06->07; pr-summary writer corrected it; orchestrator re-grepped literal markers and closing line. Claims match verification-report.md levels; no PR/push/merge/Jira action claimed; 0 token-pattern matches under docs/ (orchestrator grep)",
+          "stage 07 post-gate result recorded: passed (2026-12-18T21:21:14+05:30); stage 08 post-gate result recorded: passed (2026-12-18T21:39:30+05:30) (DR-04: AC 8 and AC 9 post-gate evidence)"
         ]
       },
       "gate": {
         "status": "completed",
-        "reason": "Final stage; no further transition. Draft summary only, no external action taken.",
+        "reason": "Final stage passed validation; there is no later transition to approve. Draft summary only; no external action taken.",
         "blockers": [],
         "approval": {
           "required": false,
