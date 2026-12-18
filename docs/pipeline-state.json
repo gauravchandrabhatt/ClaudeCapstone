@@ -406,7 +406,7 @@
   "externalActions": {
     "jiraWrite": "not-attempted",
     "githubPr": "not-attempted",
-    "push": "not-attempted",
+    "push": "performed-by-user: commit fc666d2 pushed to origin/TaskBranch (1473056..fc666d2) by the user after the run completed; the pipeline and agents did not push",
     "merge": "not-attempted"
   }
 }
