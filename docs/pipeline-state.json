@@ -1,0 +1,342 @@
+{
+  "storyId": "KAN-3",
+  "stateFile": "docs/pipeline-state.json",
+  "runStartedAt": "2026-12-16T11:32:26+05:30",
+  "sourceUrl": "https://epam-team-aaei4bdj.atlassian.net/jira/browse/KAN-3",
+  "sourceEvidence": "Orchestrator read Jira issue KAN-3 this run via mcp__atlassian__getJiraIssue (view=evidence): summary, description with 12 acceptance criteria, status To Do, type Task, priority Medium, 0 comments.",
+  "artifactContract": {
+    "directory": "docs/KAN-3/",
+    "artifacts": [
+      "docs/KAN-3/requirements.md",
+      "docs/KAN-3/architecture.md",
+      "docs/KAN-3/design-review.md",
+      "docs/KAN-3/impl-plan.md",
+      "docs/KAN-3/implementation-summary.md",
+      "docs/KAN-3/code-review.md",
+      "docs/KAN-3/verification-report.md",
+      "docs/KAN-3/pr-summary.md"
+    ]
+  },
+  "currentStage": "08",
+  "status": "complete",
+  "decisionRecords": [
+    {
+      "decision": "Start a fresh KAN-3 run, overwriting the prior run's requirements.md and state",
+      "status": "approved",
+      "decisionDate": "2026-12-16T11:32:26+05:30",
+      "evidence": "User answered 'Fresh run (Recommended)' to the run-mode question."
+    },
+    {
+      "decision": "Approve transition 01->02",
+      "status": "approved",
+      "decisionDate": "2026-12-16T11:37:09+05:30",
+      "evidence": "User answered Approve to the 01->02 approval question."
+    },
+    {
+      "decision": "Approve transition 02->03",
+      "status": "approved",
+      "decisionDate": "2026-12-16T12:38:30+05:30",
+      "evidence": "User answered Approve to the 02->03 approval question."
+    },
+    {
+      "decision": "Replace literal GitHub token in .mcp.json Authorization header with env-var reference  (gap G1)",
+      "status": "approved",
+      "decisionDate": "2026-12-16T12:38:30+05:30",
+      "evidence": "User answered Fix .mcp.json now. Change performed and verified: no token pattern remains. Token rotation remains a user action."
+    },
+    {
+      "decision": "Approve transition 03->04",
+      "status": "approved",
+      "decisionDate": "2026-12-16T12:57:14+05:30",
+      "evidence": "User answered Approve to the 03->04 approval question."
+    },
+    {
+      "decision": "Plan scope: baseline only (Option A), no hardening (D7)",
+      "status": "approved",
+      "decisionDate": "2026-12-16T12:57:14+05:30",
+      "evidence": "User answered Baseline only (Recommended). Findings DR-01..DR-12 remain open; hardening not approved."
+    },
+    {
+      "decision": "Approve transition 04->05",
+      "status": "approved",
+      "decisionDate": "2026-12-16T13:03:25+05:30",
+      "evidence": "User answered Approve to the 04->05 approval question."
+    },
+    {
+      "decision": "Approve transition 05->06",
+      "status": "approved",
+      "decisionDate": "2026-12-16T14:17:34+05:30",
+      "evidence": "User answered Approve to the 05->06 approval question."
+    },
+    {
+      "decision": "Approve transition 06->07",
+      "status": "approved",
+      "decisionDate": "2026-12-16T14:48:52+05:30",
+      "evidence": "User answered Approve to the 06->07 approval question."
+    },
+    {
+      "decision": "CR-01: keep design-review.md unchanged; finding stays open; stage 07 cites requirements.md and impl-plan.md Jira attribution as authoritative",
+      "status": "approved",
+      "decisionDate": "2026-12-16T14:48:52+05:30",
+      "evidence": "User answered Keep open, cite correction (Recommended)."
+    },
+    {
+      "decision": "CR-02/CR-03: user states settings.local.json allow entry was their own permission-prompt choice and that they approved the .mcp.json fix before it was made",
+      "status": "approved",
+      "decisionDate": "2026-12-16T14:48:52+05:30",
+      "evidence": "User answered Yes, both mine. This is the user statement only (not independently observable); findings CR-02 and CR-03 remain open until the user dismisses them."
+    },
+    {
+      "decision": "Approve transition 07->08 (draft pr-summary only; no PR, push, merge or Jira write)",
+      "status": "approved",
+      "decisionDate": "2026-12-16T15:02:03+05:30",
+      "evidence": "User answered Approve (draft only) to the 07->08 approval question."
+    },
+    {
+      "decision": "Pipeline run complete for KAN-3 as draft only; no PR, push, merge or Jira write performed or authorized",
+      "status": "approved",
+      "decisionDate": "2026-12-16T15:10:08+05:30",
+      "evidence": "All eight stages validated and gated; externalActions all not-attempted. User approval of 07->08 was draft-only. Remote PR would need separate explicit approval, DR-04 token rotation confirmed, and a git repository."
+    },
+    {
+      "decision": "DR-04: user states the exposed GitHub token has been rotated/revoked",
+      "status": "approved",
+      "decisionDate": "2026-12-18T11:03:14+05:30",
+      "evidence": "User answered Yes, rotated. User statement only; not independently verifiable. DR-04 finding remains open until the user dismisses it."
+    },
+    {
+      "decision": "Follow-up: publish KAN-3 work to a non-main branch; commit whole workspace (excluding .claude/settings.local.json and secrets); I prepare locally, user runs git push",
+      "status": "approved",
+      "decisionDate": "2026-12-18T11:03:14+05:30",
+      "evidence": "User chose Whole workspace and I run git locally, you push. Repository URL and branch name to be supplied by the user. No git repo, commit, push or PR exists yet; externalActions unchanged."
+    }
+  ],
+  "stages": [
+    {
+      "stage": "01",
+      "artifact": "docs/KAN-3/requirements.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists and is non-empty: docs/KAN-3/requirements.md",
+          "title heading found",
+          "story identity found: KAN-3",
+          "required marker found: Acceptance criteria",
+          "required marker found: Open questions",
+          "required marker found: Retrieval status",
+          "semantic artifact validation passed"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 01->02 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 01->02 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "02",
+      "artifact": "docs/KAN-3/architecture.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists: docs/KAN-3/architecture.md",
+          "heading and story identity KAN-3 present",
+          "all 9 required sections present (markers checked by post-step gate)",
+          "semantic artifact validation passed: traces FR-1..FR-12/AC1..AC12, carries OQ1-OQ10 forward unresolved",
+          "spot-check: .mcp.json literal GitHub token (G1) confirmed"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 02->03 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 02->03 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "03",
+      "artifact": "docs/KAN-3/design-review.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed after one rework.",
+        "evidence": [
+          "output exists: docs/KAN-3/design-review.md",
+          "heading and story identity KAN-3 present",
+          "first post-gate attempt failed: required marker Recommendations not found; design-reviewer re-engaged to add a Recommendations section",
+          "second post-gate attempt passed with all 7 required markers",
+          "semantic validation passed: 12 findings (4 High, 5 Medium, 3 Low) all open, none dismissed; readiness ready-with-conditions; orchestrator re-read the edited section and confirmed findings unchanged"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 03->04 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 03->04 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "04",
+      "artifact": "docs/KAN-3/impl-plan.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed after one rework.",
+        "evidence": [
+          "output exists: docs/KAN-3/impl-plan.md",
+          "heading and story identity KAN-3 present",
+          "first post-gate attempt failed: semantic validation (plan wrongly said stage 01 did not call Jira; contradicts requirements.md); implementation-planner corrected the section",
+          "second post-gate attempt passed with all 7 required markers",
+          "semantic validation passed: baseline-only scope honored, 8 read-only tasks mapped to AC1-AC12, DR-01..DR-12 and OQ1-OQ10 carried forward open; orchestrator re-read corrected section"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 04->05 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 04->05 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "05",
+      "artifact": "docs/KAN-3/implementation-summary.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists: docs/KAN-3/implementation-summary.md",
+          "heading and story identity KAN-3 present",
+          "all 7 required markers found by post-step gate",
+          "semantic validation passed: baseline-only, no implementation files changed",
+          "orchestrator independently re-ran hooks/tests/test_sdlc_stage_gate.py: Ran 22 tests, OK",
+          "orchestrator file-mtime scan found no unexpected modified files; spot-checked cited line references in sdlc-stage-gate.py and pipeline-state.json"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 05->06 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 05->06 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "06",
+      "artifact": "docs/KAN-3/code-review.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists: docs/KAN-3/code-review.md",
+          "heading and story identity KAN-3 present",
+          "all 8 required markers found by post-step gate",
+          "semantic validation passed: review basis stated (no git repo; mtimes), baseline scope confirmed, 6 new findings CR-01..CR-06 open and undismissed, DR-01..DR-12 carried forward",
+          "orchestrator verified CR-01 (design-review.md line 66 still has the stale Jira attribution)"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 06->07 transition.",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve for 06->07 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "07",
+      "artifact": "docs/KAN-3/verification-report.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists: docs/KAN-3/verification-report.md",
+          "heading and story identity KAN-3 present",
+          "all 8 required markers found by post-step gate",
+          "semantic validation passed: evidence levels stated truthfully, no pass claimed beyond evidence, AC8/AC9 pending, DR/CR/OQ carried forward open",
+          "report adds no token-prefix match (orchestrator grep)",
+          "final verification status in report: partially verified, no check failed"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "User approved the 07->08 transition (draft only).",
+        "blockers": [],
+        "approval": {
+          "required": true,
+          "status": "approved",
+          "decision": "approved",
+          "rationale": "User chose Approve (draft only) for 07->08 via AskUserQuestion."
+        }
+      }
+    },
+    {
+      "stage": "08",
+      "artifact": "docs/KAN-3/pr-summary.md",
+      "status": "completed",
+      "validation": {
+        "status": "passed",
+        "reason": "Deterministic and semantic stage-gate checks passed.",
+        "evidence": [
+          "output exists: docs/KAN-3/pr-summary.md",
+          "heading and story identity KAN-3 present",
+          "all 8 required markers found by post-step gate including literal PR status: draft summary only",
+          "semantic validation passed: claims match verification-report.md levels; no PR/push/merge/Jira action claimed; open DR/CR/OQ/A items and DR-04 blocker carried forward",
+          "orchestrator grep: 0 token-prefix matches in pr-summary.md"
+        ]
+      },
+      "gate": {
+        "status": "completed",
+        "reason": "Final stage; no further transition. Draft summary only, no external action taken.",
+        "blockers": [],
+        "approval": {
+          "required": false,
+          "status": "not-required",
+          "decision": null,
+          "rationale": null
+        }
+      }
+    }
+  ],
+  "externalActions": {
+    "jiraWrite": "not-attempted",
+    "githubPr": "not-attempted",
+    "push": "not-attempted",
+    "merge": "not-attempted"
+  }
+}
